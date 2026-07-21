@@ -1,0 +1,16 @@
+# Local config holds your private API key -- never commit it. Use config.example.json.
+config.json
+
+# Runtime caches / artifacts
+.cache/
+.chrome-profile/
+__pycache__/
+*.pyc
+.server.pid
+
+# Diagnostics / logs
+drift_log.csv
+
+# OS / misc
+.DS_Store
+*.mov

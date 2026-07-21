@@ -1,0 +1,53 @@
+{
+  "_comment": "TrainTrackr-style live transit widget. Edit 'active_city', 'location', 'range_km', and paste your free API keys below. See README.md for how to get keys and add new cities.",
+  "active_city": "bayarea",
+  "location": {
+    "label": "UC Berkeley",
+    "lat": 37.8715,
+    "lon": -122.273
+  },
+  "range_km": 2,
+  "refresh_seconds": 5,
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8770
+  },
+  "window": {
+    "corner": "top-right",
+    "width": 440,
+    "height": 600,
+    "margin": 24,
+    "always_on_top": true
+  },
+  "theme": {
+    "board": "#0b3d3a",
+    "trace": "#0e524d",
+    "stop": "#1f6f68",
+    "text": "#cfe9e4",
+    "glow": true
+  },
+  "cities": {
+    "bayarea": {
+      "name": "SF Bay Area",
+      "adapter": "gtfsrt511",
+      "_adapter_note": "gtfsrt511 = GTFS-Realtime (shows BART + accurate delay-aware ETAs). Change to 'siri511' to use the older SIRI JSON source instead.",
+      "base": "https://api.511.org/transit",
+      "api_key": "",
+      "max_requests_per_hour": 55,
+      "_rate_comment": "511 hard-limits each token to 60 requests/hour. The proxy polls ONE agency per cycle (round-robin) and spaces calls to stay under max_requests_per_hour. With N agencies, each refreshes every N * (3600/budget) sec. Fewer agencies = faster updates. To go faster, email 511sfbaydeveloperresources@googlegroups.com for a higher limit.",
+      "_agencies_comment": "Codes: BA=BART, SF=Muni, AC=AC Transit, CT=Caltrain, GG=Golden Gate, SM=SamTrans, SC=VTA.",
+      "agencies": [
+        "BA",
+        "AC"
+      ]
+    },
+    "seattle": {
+      "name": "Puget Sound / Seattle",
+      "adapter": "onebusaway",
+      "base": "https://api.pugetsound.onebusaway.org/api/where",
+      "api_key": "TEST",
+      "_note": "TEST key works for light use. For your own key email oba_api_key@soundtransit.org."
+    }
+  },
+  "_setup": "Copy this file to config.json and paste your free API key(s). See README.md."
+}
